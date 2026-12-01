@@ -1,0 +1,39 @@
+# Acoustic macro trigger configuration.
+# Each trigger maps a model class label to a command executed WITHOUT a shell
+# (subprocess.run(command, shell=False)). Commands must be given as a list.
+
+listener:
+  window_sec: 1.5        # Analysis window; defaults to the model clip duration when null.
+  hop_sec: 0.5           # Evaluate a new overlapping window every hop_sec seconds.
+  sample_rate: null      # Defaults to the model sample rate when null.
+  device: null           # Input device index or name; null uses the system default.
+  buffer_sec: 5.0
+
+defaults:
+  confidence_threshold: 0.85
+  min_consecutive_hits: 2
+  cooldown_sec: 2.0
+
+# Labels that never fire, even if a trigger is defined for them.
+ignore_labels:
+  - background
+
+command_timeout_sec: 10.0
+
+triggers:
+  clap:
+    command: ["echo", "clap detected"]
+    confidence_threshold: 0.90
+    min_consecutive_hits: 2
+    cooldown_sec: 3.0
+  snap:
+    command: ["echo", "snap detected"]
+  whistle:
+    command: ["echo", "whistle detected"]
+    min_consecutive_hits: 3
+  knock:
+    command: ["echo", "knock detected"]
+    cooldown_sec: 5.0
+  background:
+    command: ["true"]
+    enabled: false
